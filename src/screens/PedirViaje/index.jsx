@@ -1,3 +1,4 @@
+import ChatViajeScreen from '../ChatViaje';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useCalificaciones } from '../../hooks/useCalificaciones';
 import ModalCalificar from '../../components/ModalCalificar';
@@ -524,7 +525,8 @@ export default function PedirViajeScreen({
   const [ubicModalAbierto, setUbicModalAbierto] = useState(false);
   const [notaAbierta, setNotaAbierta] = useState(false);
     const [detalleTexto, setDetalleTexto] = useState('');
-  const [errorModal, setErrorModal] = useState(false);
+    const [errorModal, setErrorModal] = useState(false);
+  const [chatAbierto, setChatAbierto] = useState(false);
 
   useEffect(() => {
     if (error) setErrorModal(true);
@@ -996,6 +998,39 @@ export default function PedirViajeScreen({
               </View>
             ) : null}
 
+                        {viaje.chofer && viaje.estado === 'abierta_con_chofer' ? (
+              <TouchableOpacity
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  paddingVertical: 12,
+                  borderRadius: 12,
+                  backgroundColor: '#0F5132',
+                  marginTop: 12,
+                }}
+                onPress={() => setChatAbierto(true)}
+                activeOpacity={0.8}
+              >
+                <Text style={{ color: '#FFFFFF', fontWeight: '800', fontSize: 15 }}>
+                  💬 Escribir al chofer
+                </Text>
+              </TouchableOpacity>
+            ) : null}
+                        {viaje.chofer && viaje.estado === 'abierta_con_chofer' ? (
+              <Modal
+                visible={chatAbierto}
+                animationType="slide"
+                statusBarTranslucent
+                onRequestClose={() => setChatAbierto(false)}
+              >
+                <ChatViajeScreen
+                  salaId={viaje.sala_id}
+                  titulo={viaje.chofer.nombre}
+                  onVolver={() => setChatAbierto(false)}
+                />
+              </Modal>
+            ) : null}
             {error ? <Text style={styles.textoError}>{error}</Text> : null}
 
                         {enCurso ? (

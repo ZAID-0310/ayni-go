@@ -1,3 +1,4 @@
+import ChatPasajerosViaje from '../../components/ChatPasajerosViaje';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   View,
@@ -778,6 +779,10 @@ export default function SalasChoferScreen({ onVolver }) {
 
 
           ) : null}
+
+        {viaje.estado === 'abierta_con_chofer' ? (
+          <ChatPasajerosViaje salaId={viaje.sala_id ?? viaje.id} />
+        ) : null}
 
         {/* Iniciar viaje */}
           {viaje.estado === 'abierta_con_chofer' ? (
