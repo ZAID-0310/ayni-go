@@ -78,6 +78,19 @@ function Marco({ children }) {
   );
 }
 
+// Mantiene montada la pestaña una vez abierta y solo la oculta cuando no está activa
+function Capa({ activa, visitada, children }) {
+  if (!visitada) return null;
+  return (
+    <View
+      style={{ flex: 1, display: activa ? 'flex' : 'none' }}
+      pointerEvents={activa ? 'auto' : 'none'}
+    >
+      {children}
+    </View>
+  );
+}
+
 function AppContenido() {
   // 'bienvenida' | 'login' | 'registro' | 'home' | 'vehiculo' | 'documentos'
   // | 'pedirViaje' | 'salasChofer'
@@ -86,6 +99,7 @@ function AppContenido() {
   const [perfil, setPerfil] = useState(null);
   const [viajeEditar, setViajeEditar] = useState(null);
   const [faqId, setFaqId] = useState(null); // viaje programado que se está editando
+  const [visitadas, setVisitadas] = useState({});
 
   const [restaurando, setRestaurando] = useState(true);
 
@@ -200,6 +214,16 @@ function AppContenido() {
   };
 
     const esChofer = perfil?.rol === 'chofer';
+    const tabActual = TAB_DE_PANTALLA[pantalla]; // undefined si no es pantalla con barra
+
+useEffect(() => {
+  if (tabActual) setVisitadas((v) => (v[tabActual] ? v : { ...v, [tabActual]: true }));
+}, [tabActual]);
+
+// Al cerrar sesión se olvidan las pestañas para no mostrar datos de otro usuario
+useEffect(() => {
+  if (!perfil) setVisitadas({});
+}, [perfil]);
 
   const irATab = (id) => {
     if (id === 'inicio') setPantalla('home');
@@ -231,6 +255,65 @@ function AppContenido() {
     return (
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FAF7EE' }}>
         <ActivityIndicator color="#0F5132" />
+      </View>
+    );
+  }
+
+  if (tabActual) {
+    return (
+      <View style={{ flex: 1 }}>
+        <View style={{ flex: 1 }}>
+          <Capa activa={tabActual === 'inicio'} visitada={tabActual === 'inicio' || visitadas.inicio}>
+            <HomeScreen
+              perfil={perfil}
+              onCerrarSesion={manejarCerrarSesion}
+              onIrAVehiculo={() => setPantalla('vehiculo')}
+              onIrADocumentos={() => setPantalla('documentos')}
+              onIrACalificaciones={() => setPantalla('calificaciones')}
+              onIrAObjetosPerdidos={() => setPantalla('objetosPerdidos')}
+              onIrASeguridad={() => setPantalla('seguridad')}
+              onIrASaldo={() => setPantalla('saldo')}
+              onIrASoporte={() => setPantalla('soporte')}
+              onIrAPedirViaje={() => setPantalla('pedirViaje')}
+              onIrASalasChofer={() => setPantalla('salasChofer')}
+              onIrAProgramados={() => setPantalla('programados')}
+              onIrAProgramadosChofer={() => setPantalla('programadosChofer')}
+              onIrAHistorial={() => setPantalla('historial')}
+            />
+          </Capa>
+
+          <Capa activa={tabActual === 'programados'} visitada={tabActual === 'programados' || visitadas.programados}>
+            {esChofer ? (
+              <ProgramadosChoferScreen
+                onVolver={() => setPantalla('home')}
+                onIrAlViaje={() => setPantalla('salasChofer')}
+                activa={tabActual === 'programados'}
+              />
+            ) : (
+              <ProgramadosScreen
+                onVolver={() => setPantalla('home')}
+                onIrAlViaje={() => setPantalla('pedirViaje')}
+                activa={tabActual === 'programados'}
+                onNuevo={() => { setViajeEditar(null); setPantalla('programadoNuevo'); }}
+                onEditar={(p) => { setViajeEditar(p); setPantalla('programadoNuevo'); }}
+              />
+            )}
+          </Capa>
+
+          <Capa activa={tabActual === 'historial'} visitada={tabActual === 'historial' || visitadas.historial}>
+            <HistorialScreen onVolver={() => setPantalla('home')} activa={tabActual === 'historial'} />
+          </Capa>
+
+          <Capa activa={tabActual === 'cuenta'} visitada={tabActual === 'cuenta' || visitadas.cuenta}>
+            <CuentaScreen
+              perfil={perfil}
+              onIrAVehiculo={() => setPantalla('vehiculo')}
+              onCerrarSesion={manejarCerrarSesion}
+              onFotoActualizada={(url) => setPerfil((p) => (p ? { ...p, foto_url: url } : p))}
+            />
+          </Capa>
+        </View>
+        <BarraInferior activa={tabActual} onCambiar={irATab} tabs={esChofer ? TABS_CHOFER : TABS_PASAJERO} />
       </View>
     );
   }
@@ -334,7 +417,7 @@ function AppContenido() {
   }
 
     if (pantalla === 'historial') {
-    return conBarra(<HistorialScreen onVolver={() => setPantalla('home')} />);
+    return conBarra(<HistorialScreen onVolver={() => setPantalla('home')} activa={tabActual === 'historial'} />);
   }
 
   if (pantalla === 'programadoNuevo') {
