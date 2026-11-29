@@ -3,7 +3,6 @@ import { StyleSheet } from 'react-native';
 const GREEN = '#0F5132';
 const CREAM = '#FAF7EE';
 const GREEN_SOFT = '#DCEBDD';
-const GREEN_SOFTER = '#E8F2E6';
 
 export const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: CREAM },
@@ -15,53 +14,9 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
   },
 
-  // Decoraciones superiores
-  topBlobA: {
-    position: 'absolute', top: -90, left: -80,
-    width: 280, height: 280, borderRadius: 140,
-    backgroundColor: GREEN_SOFT, opacity: 0.8,
-  },
-  topBlobB: {
-    position: 'absolute', top: -60, right: -110,
-    width: 260, height: 260, borderRadius: 130,
-    backgroundColor: GREEN_SOFTER,
-  },
-
-  // Decoración inferior
-  bottomDecorationContainer: {
-    position: 'absolute', left: 0, right: 0, bottom: 0,
-    height: 190, overflow: 'hidden',
-  },
-  skyline: {
-    position: 'absolute', bottom: 95, left: 0, right: 0,
-    flexDirection: 'row', alignItems: 'flex-end',
-    justifyContent: 'space-evenly', opacity: 0.5,
-  },
-  building: {
-    width: 20, backgroundColor: GREEN_SOFT,
-    borderTopLeftRadius: 3, borderTopRightRadius: 3,
-  },
-  hillBack: {
-    position: 'absolute', bottom: -100, left: -60,
-    width: 430, height: 220, borderRadius: 220,
-    backgroundColor: GREEN_SOFT, opacity: 0.8,
-  },
-  hillFront: {
-    position: 'absolute', bottom: -140, right: -130,
-    width: 430, height: 230, borderRadius: 230,
-    backgroundColor: GREEN_SOFTER,
-  },
-
   // Logo (el paddingTop se suma en el JSX)
   header: { alignItems: 'center', flexShrink: 0 },
-  logo: { width: 240, height: 140 },
-  slogan: {
-    marginTop: 4,
-    fontSize: 18,
-    fontWeight: '700',
-    color: GREEN,
-    textAlign: 'center',
-  },
+  logo: { width: 270, height: 165 },
 
   // Ilustración: centrada en el espacio libre entre logo y botones
   illustrationContainer: {
@@ -70,9 +25,15 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  illustration: {
-    width: '118%',
-    aspectRatio: 1.5,
+  mancha: {
+  position: 'absolute',
+  width: '125%',
+  height: '90%',
+  alignSelf: 'center',
+},
+illustration: {
+    width: '100%',
+    height: '115%',
     alignSelf: 'center',
   },
 
@@ -85,7 +46,8 @@ export const styles = StyleSheet.create({
 
   // Botones con estado activo / inactivo
   btnBase: {
-    borderRadius: 999,
+    borderRadius: 20,
+paddingHorizontal: 16,
     paddingVertical: 15,
     minHeight: 66,
     justifyContent: 'center',
@@ -95,12 +57,20 @@ export const styles = StyleSheet.create({
     borderColor: GREEN,
   },
   btnActivo: { backgroundColor: GREEN },
-  btnInactivo: { backgroundColor: 'transparent' },
+  btnInactivo: { backgroundColor: '#FFFDF6' },
   btnTexto: { fontSize: 16, fontWeight: '700' },
   textoActivo: { color: '#FFFFFF' },
   textoInactivo: { color: GREEN },
   hintActivo: { color: 'rgba(255,255,255,0.8)', fontSize: 12, marginTop: 3 },
   hintInactivo: { color: GREEN, opacity: 0.7, fontSize: 12, marginTop: 3 },
+btnFila: { flexDirection: 'row', alignItems: 'center', width: '100%' },
+btnTextos: { flex: 1, marginLeft: 12 },
+btnIcono: {
+  width: 40, height: 40, borderRadius: 20,
+  alignItems: 'center', justifyContent: 'center',
+},
+btnIconoLleno: { backgroundColor: 'rgba(255,255,255,0.16)' },
+btnIconoClaro: { backgroundColor: GREEN_SOFT },
 
 
   // Animación de progreso dentro del botón

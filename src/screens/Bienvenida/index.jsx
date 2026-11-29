@@ -13,12 +13,11 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { styles } from './BienvenidaScreen.styles';
 
-const SKYLINE = [28, 46, 34, 62, 40, 54, 30, 48, 36];
 const STATUS_BAR = Platform.OS === 'android' ? StatusBar.currentHeight || 0 : 0;
 const PERILLA = 40; // diámetro de la perilla
 const VERDE = '#0F5132';
 
-function BotonRol({ titulo, hint, textoCarga, icono, activo, cargando, progreso, onPress }) {
+function BotonRol({ titulo, hint, textoCarga, icono, activo, lleno, cargando, progreso, onPress }) {
   const [ancho, setAncho] = useState(0);
   const corriendo = activo && cargando;
 
@@ -49,7 +48,7 @@ function BotonRol({ titulo, hint, textoCarga, icono, activo, cargando, progreso,
     <TouchableOpacity
       style={[
         styles.btnBase,
-        activo ? styles.btnActivo : styles.btnInactivo,
+        lleno ? styles.btnActivo : styles.btnInactivo,
         cargando && !activo && { opacity: 0.4 },
       ]}
       onPress={onPress}
@@ -66,13 +65,18 @@ function BotonRol({ titulo, hint, textoCarga, icono, activo, cargando, progreso,
       ) : null}
 
       {/* Texto normal */}
-      <Animated.View style={{ alignItems: 'center', opacity: corriendo ? opacidadNormal : 1 }}>
-        <Text style={[styles.btnTexto, activo ? styles.textoActivo : styles.textoInactivo]}>
+      <Animated.View style={[styles.btnFila, { opacity: corriendo ? opacidadNormal : 1 }]}>
+  <View style={[styles.btnIcono, lleno ? styles.btnIconoLleno : styles.btnIconoClaro]}>
+    <Ionicons name={icono} size={22} color={lleno ? '#FFFFFF' : VERDE} />
+  </View>
+  <View style={styles.btnTextos}>
+        <Text style={[styles.btnTexto, lleno ? styles.textoActivo : styles.textoInactivo]}>
           {titulo}
         </Text>
-        <Text style={activo ? styles.hintActivo : styles.hintInactivo}>{hint}</Text>
-      </Animated.View>
-
+        <Text style={lleno ? styles.hintActivo : styles.hintInactivo}>{hint}</Text>
+  </View>
+  <Ionicons name="chevron-forward" size={20} color={lleno ? '#FFFFFF' : VERDE} />
+  </Animated.View>
       {/* Texto de carga */}
       {corriendo ? (
         <Animated.View style={[styles.capaCentro, { opacity: opacidadCarga }]} pointerEvents="none">
@@ -119,18 +123,6 @@ export default function BienvenidaScreen({ onElegirRol }) {
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
-        <View style={styles.topBlobA} />
-        <View style={styles.topBlobB} />
-
-        <View style={styles.bottomDecorationContainer} pointerEvents="none">
-          <View style={styles.skyline}>
-            {SKYLINE.map((h, i) => (
-              <View key={i} style={[styles.building, { height: h }]} />
-            ))}
-          </View>
-          <View style={styles.hillBack} />
-          <View style={styles.hillFront} />
-        </View>
 
         <View style={[styles.header, { paddingTop: STATUS_BAR + 28 }]}>
           <Image
@@ -141,8 +133,9 @@ export default function BienvenidaScreen({ onElegirRol }) {
         </View>
 
         <View style={styles.illustrationContainer}>
+  <Image source={require('../../../assets/ManchaFondo.png')} style={styles.mancha} resizeMode="contain" pointerEvents="none" />
           <Image
-            source={require('../../../assets/EstudiantePortada.png')}
+            source={require('../../../assets/EstudiantesTaxi.png')}
             style={styles.illustration}
             resizeMode="contain"
           />
@@ -157,6 +150,7 @@ export default function BienvenidaScreen({ onElegirRol }) {
             textoCarga="Ingresando como pasajero…"
             icono="walk"
             activo={rolActivo === 'pasajero'}
+              lleno={rolActivo === null ? true : rolActivo === 'pasajero'}
             cargando={cargando}
             progreso={progreso}
             onPress={() => elegir('pasajero')}
@@ -168,6 +162,7 @@ export default function BienvenidaScreen({ onElegirRol }) {
             textoCarga="Ingresando como chofer…"
             icono="car-sport"
             activo={rolActivo === 'chofer'}
+            lleno={rolActivo === 'chofer'}
             cargando={cargando}
             progreso={progreso}
             onPress={() => elegir('chofer')}
