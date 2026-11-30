@@ -1,3 +1,5 @@
+import usePush from './src/hooks/usePush';
+import useAvisos from './src/hooks/useAvisos';
 import React, { useState, useEffect, useRef } from 'react';
 import { Appearance, View, StatusBar, ActivityIndicator, BackHandler, ToastAndroid } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -16,6 +18,7 @@ import DocumentsScreen from './src/screens/Documents';
 import CalificacionesScreen from './src/screens/Calificaciones';
 import ObjetosPerdidosScreen from './src/screens/ObjetosPerdidos';
 import SeguridadScreen from './src/screens/Seguridad';
+import NotificacionesScreen from './src/screens/Notificaciones';
 import SaldoScreen from './src/screens/Saldo';
 import SoporteScreen from './src/screens/Soporte';
 import ChatSoporteScreen from './src/screens/ChatSoporte';
@@ -135,6 +138,7 @@ function AppContenido() {
       calificaciones: 'home',
       objetosPerdidos: 'home',
       seguridad: 'home',
+      notificaciones: 'home',
       saldo: 'home',
       soporte: 'home',
       faq: 'soporte',
@@ -237,6 +241,9 @@ useEffect(() => {
   if (!perfil) setVisitadas({});
 }, [perfil]);
 
+usePush(!!perfil);
+const { sinLeer: avisosSinLeer, cargarSinLeer: recargarAvisos } = useAvisos(!!perfil);
+
   const irATab = (id) => {
     if (id === 'inicio') setPantalla('home');
     else if (id === 'programados') setPantalla(esChofer ? 'programadosChofer' : 'programados');
@@ -285,6 +292,8 @@ useEffect(() => {
               onIrAObjetosPerdidos={() => setPantalla('objetosPerdidos')}
               onIrASeguridad={() => setPantalla('seguridad')}
               onIrASaldo={() => setPantalla('saldo')}
+              onIrANotificaciones={() => setPantalla('notificaciones')}
+              avisosSinLeer={avisosSinLeer}
               onIrASoporte={() => setPantalla('soporte')}
               onIrAPedirViaje={() => setPantalla('pedirViaje')}
               onIrASalasChofer={() => setPantalla('salasChofer')}
@@ -386,6 +395,10 @@ useEffect(() => {
     return <SaldoScreen onVolver={() => setPantalla('home')} />;
   }
 
+  if (pantalla === 'notificaciones') {
+        return <NotificacionesScreen onVolver={() => setPantalla('home')} onVistos={recargarAvisos} />;
+  }
+
   if (pantalla === 'seguridad') {
     return <SeguridadScreen perfil={perfil} onVolver={() => setPantalla('home')} />;
   }
@@ -399,7 +412,14 @@ useEffect(() => {
   }
 
   if (pantalla === 'pedirViaje') {
-    return <PedirViajeScreen perfil={perfil} onVolver={() => setPantalla('home')} onIrACalificaciones={() => setPantalla('calificaciones')} onIrAObjetosPerdidos={() => setPantalla('objetosPerdidos')} onIrASeguridad={() => setPantalla('seguridad')} onIrASoporte={() => setPantalla('soporte')} />;
+    return <PedirViajeScreen 
+    perfil={perfil} onVolver={() => setPantalla('home')} 
+    onIrACalificaciones={() => setPantalla('calificaciones')} 
+    onIrAObjetosPerdidos={() => setPantalla('objetosPerdidos')} 
+    onIrASeguridad={() => setPantalla('seguridad')} 
+    onIrASoporte={() => setPantalla('soporte')} 
+    onCampana={() => setPantalla('notificaciones')} 
+    avisosSinLeer={avisosSinLeer} />;
   }
 
   if (pantalla === 'programados') {
@@ -506,6 +526,11 @@ useEffect(() => {
     );
   }
 
+     // Bienvenida animada: lo primero que se ve después del splash
+  if (!bienvenidoVisto && pantalla === 'bienvenida') {
+    return <BienvenidoAnimadoScreen onContinuar={() => setBienvenidoVisto(true)} />;
+  }
+
     // Presentación de primera vez (solo tras instalar o reinstalar)
   if (presentacionVista === false && pantalla === 'bienvenida') {
     return (
@@ -531,10 +556,6 @@ useEffect(() => {
     );
   }
 
-    // Bienvenida animada (sale en cada arranque en frío, solo para probar)
-  if (!bienvenidoVisto && pantalla === 'bienvenida') {
-    return <BienvenidoAnimadoScreen onContinuar={() => setBienvenidoVisto(true)} />;
-  }
 
   // Pantalla inicial
   return (

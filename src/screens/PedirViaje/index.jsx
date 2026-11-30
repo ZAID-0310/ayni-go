@@ -434,6 +434,7 @@ export default function PedirViajeScreen({
   onVolver,
   onMenu,
   onCampana,
+  avisosSinLeer = 0,
   perfil,
   onIrAVehiculo,
   onIrADocumentos,
@@ -1344,8 +1345,28 @@ export default function PedirViajeScreen({
                 <Ionicons name="chevron-down" size={16} color={VERDE} />
               </TouchableOpacity>
 
-              <TouchableOpacity onPress={onCampana} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+                            <TouchableOpacity onPress={onCampana} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
                 <Ionicons name="notifications-outline" size={26} color={VERDE} />
+                {avisosSinLeer > 0 && (
+                  <View
+                    style={{
+                      position: 'absolute',
+                      top: -4,
+                      right: -6,
+                      minWidth: 16,
+                      height: 16,
+                      borderRadius: 8,
+                      paddingHorizontal: 3,
+                      backgroundColor: '#D9690B',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <Text style={{ color: '#FFFFFF', fontSize: 10, fontWeight: '700' }}>
+                      {avisosSinLeer > 9 ? '9+' : avisosSinLeer}
+                    </Text>
+                  </View>
+                )}
               </TouchableOpacity>
             </View>
 

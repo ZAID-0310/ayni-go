@@ -32,6 +32,8 @@ export default function HomeScreen({
   onIrAProgramados,
   onIrAProgramadosChofer,
   onIrAHistorial,
+  onIrANotificaciones,
+  avisosSinLeer = 0,
 }) {
   const { cerrarSesion } = useHome({ onCerrarSesion });
   const [menuAbierto, setMenuAbierto] = useState(false);
@@ -54,6 +56,8 @@ export default function HomeScreen({
             onIrAObjetosPerdidos={onIrAObjetosPerdidos} 
             onIrASeguridad={onIrASeguridad} 
             onIrASoporte={onIrASoporte}
+            onCampana={onIrANotificaciones}
+            avisosSinLeer={avisosSinLeer}
             onIrASalasChofer={onIrASalasChofer}
             onIrAProgramados={onIrAProgramados}
             onIrAProgramadosChofer={onIrAProgramadosChofer}
@@ -88,11 +92,31 @@ export default function HomeScreen({
             </Text>
           </TouchableOpacity>
 
-          <TouchableOpacity
-            onPress={() => proximamente('Notificaciones')}
+                    <TouchableOpacity
+            onPress={onIrANotificaciones}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           >
             <Ionicons name="notifications-outline" size={26} color={VERDE} />
+            {avisosSinLeer > 0 && (
+              <View
+                style={{
+                  position: 'absolute',
+                  top: -4,
+                  right: -6,
+                  minWidth: 16,
+                  height: 16,
+                  borderRadius: 8,
+                  paddingHorizontal: 3,
+                  backgroundColor: '#D9690B',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Text style={{ color: '#FFFFFF', fontSize: 10, fontWeight: '700' }}>
+                  {avisosSinLeer > 9 ? '9+' : avisosSinLeer}
+                </Text>
+              </View>
+            )}
           </TouchableOpacity>
         </View>
 
