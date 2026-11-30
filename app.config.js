@@ -2,6 +2,7 @@ module.exports = ({ config }) => ({
   ...config,
   android: {
     ...config.android,
+    googleServicesFile: process.env.GOOGLE_SERVICES_JSON ?? './google-services.json',
     permissions: [
       ...(config.android?.permissions ?? []),
       'RECEIVE_BOOT_COMPLETED',
@@ -9,6 +10,7 @@ module.exports = ({ config }) => ({
     ],
   },
     plugins: [
+    'expo-notifications',
     [
       'expo-splash-screen',
       {

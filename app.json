@@ -14,7 +14,8 @@
         "backgroundColor": "#FAF7EE",
         "foregroundImage": "./assets/android-icon-foreground.png"
       },
-      "package": "com.izaid.aynigo"
+      "package": "com.izaid.aynigo",
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
       "favicon": "./assets/favicon.png"
