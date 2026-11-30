@@ -500,7 +500,7 @@ const elegirSugerencia = async (s) => {
   // Lee el GPS con varios intentos (red o GPS lentos) antes de rendirse
   const leerGpsConReintentos = async () => {
     const intentos = [
-      { accuracy: Location.Accuracy.Balanced, ms: 8000 },
+      { accuracy: Location.Accuracy.High, ms: 12000 },
       { accuracy: Location.Accuracy.Balanced, ms: 12000 },
       { accuracy: Location.Accuracy.Low, ms: 15000 },
     ];

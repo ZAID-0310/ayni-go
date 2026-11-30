@@ -40,6 +40,7 @@ export default function MenuLateral({
   onIrAObjetosPerdidos,
   onIrASeguridad,
   onIrASaldo,
+  onIrAConfiguracion,
   onIrASoporte,
   onCerrarSesion,
 }) {
@@ -80,7 +81,7 @@ export default function MenuLateral({
         { label: 'Mi saldo', icono: 'wallet-outline', accion: onIrASaldo },
         { label: 'Seguridad', icono: 'shield-checkmark-outline', accion: onIrASeguridad },
         { label: 'Ayuda y soporte', icono: 'headset-outline', accion: onIrASoporte },
-        { label: 'Configuración', icono: 'settings-outline' },
+        { label: 'Configuración', icono: 'settings-outline', accion: onIrAConfiguracion },
       ]
     : [
         { label: 'Inicio', icono: 'home', accion: onIrAInicio, activo: true },
@@ -88,7 +89,7 @@ export default function MenuLateral({
         { label: 'Seguridad', icono: 'shield-checkmark-outline', accion: onIrASeguridad },
         { label: 'Reportar objeto perdido', icono: 'search-outline', accion: onIrAObjetosPerdidos },
         { label: 'Ayuda y soporte', icono: 'headset-outline', accion: onIrASoporte },
-        { label: 'Configuración', icono: 'settings-outline' },
+        { label: 'Configuración', icono: 'settings-outline', accion: onIrAConfiguracion },
       ];
 
   return (

@@ -26,6 +26,7 @@ export default function HomeScreen({
   onIrACalificaciones,
   onIrAObjetosPerdidos,
   onIrASeguridad,
+  onIrAConfiguracion,
   onIrASaldo,
   onIrASoporte,
   onIrASalasChofer,
@@ -57,6 +58,7 @@ export default function HomeScreen({
             onIrASeguridad={onIrASeguridad} 
             onIrASoporte={onIrASoporte}
             onCampana={onIrANotificaciones}
+            onIrAConfiguracion={onIrAConfiguracion}
             avisosSinLeer={avisosSinLeer}
             onIrASalasChofer={onIrASalasChofer}
             onIrAProgramados={onIrAProgramados}
@@ -141,6 +143,7 @@ export default function HomeScreen({
           onIrAObjetosPerdidos={onIrAObjetosPerdidos} 
           onIrASeguridad={onIrASeguridad} 
           onIrASaldo={onIrASaldo}
+          onIrAConfiguracion={onIrAConfiguracion}
           onIrASoporte={onIrASoporte}
           onCerrarSesion={cerrarSesion}
         />

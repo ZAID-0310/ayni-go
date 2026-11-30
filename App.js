@@ -18,6 +18,7 @@ import DocumentsScreen from './src/screens/Documents';
 import CalificacionesScreen from './src/screens/Calificaciones';
 import ObjetosPerdidosScreen from './src/screens/ObjetosPerdidos';
 import SeguridadScreen from './src/screens/Seguridad';
+import ConfiguracionScreen from './src/screens/Configuracion';
 import NotificacionesScreen from './src/screens/Notificaciones';
 import SaldoScreen from './src/screens/Saldo';
 import SoporteScreen from './src/screens/Soporte';
@@ -138,6 +139,7 @@ function AppContenido() {
       calificaciones: 'home',
       objetosPerdidos: 'home',
       seguridad: 'home',
+      configuracion: 'home',
       notificaciones: 'home',
       saldo: 'home',
       soporte: 'home',
@@ -293,6 +295,7 @@ const { sinLeer: avisosSinLeer, cargarSinLeer: recargarAvisos } = useAvisos(!!pe
               onIrASeguridad={() => setPantalla('seguridad')}
               onIrASaldo={() => setPantalla('saldo')}
               onIrANotificaciones={() => setPantalla('notificaciones')}
+              onIrAConfiguracion={() => setPantalla('configuracion')}
               avisosSinLeer={avisosSinLeer}
               onIrASoporte={() => setPantalla('soporte')}
               onIrAPedirViaje={() => setPantalla('pedirViaje')}
@@ -399,6 +402,9 @@ const { sinLeer: avisosSinLeer, cargarSinLeer: recargarAvisos } = useAvisos(!!pe
         return <NotificacionesScreen onVolver={() => setPantalla('home')} onVistos={recargarAvisos} />;
   }
 
+    if (pantalla === 'configuracion') {
+    return <ConfiguracionScreen onVolver={() => setPantalla('home')} />;
+  }
   if (pantalla === 'seguridad') {
     return <SeguridadScreen perfil={perfil} onVolver={() => setPantalla('home')} />;
   }
@@ -414,6 +420,7 @@ const { sinLeer: avisosSinLeer, cargarSinLeer: recargarAvisos } = useAvisos(!!pe
   if (pantalla === 'pedirViaje') {
     return <PedirViajeScreen 
     perfil={perfil} onVolver={() => setPantalla('home')} 
+    onIrAConfiguracion={() => setPantalla('configuracion')}
     onIrACalificaciones={() => setPantalla('calificaciones')} 
     onIrAObjetosPerdidos={() => setPantalla('objetosPerdidos')} 
     onIrASeguridad={() => setPantalla('seguridad')} 

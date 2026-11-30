@@ -441,6 +441,7 @@ export default function PedirViajeScreen({
   onIrACalificaciones,
   onIrAObjetosPerdidos,
   onIrASeguridad,
+  onIrAConfiguracion,
   onIrASoporte,
   onIrASalasChofer,
   onIrAProgramados,
@@ -1942,6 +1943,7 @@ export default function PedirViajeScreen({
         onIrACalificaciones={onIrACalificaciones}
         onIrAObjetosPerdidos={onIrAObjetosPerdidos}
         onIrASeguridad={onIrASeguridad}
+        onIrAConfiguracion={onIrAConfiguracion}
         onIrASoporte={onIrASoporte}
         onIrASalasChofer={onIrASalasChofer}
         onIrAProgramados={onIrAProgramados}
