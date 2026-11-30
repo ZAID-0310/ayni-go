@@ -19,10 +19,11 @@ export default function ResumenViajeChofer({ resumen, textoPago, onCerrar }) {
   return (
     <View style={s.raiz}>
       <ScrollView
-        contentContainerStyle={{ paddingBottom: 120 + insets.bottom }}
+                style={{ flex: 1 }}
+        contentContainerStyle={{ paddingBottom: 24 }}
         showsVerticalScrollIndicator={false}
       >
-        <View style={[s.cabecera, { paddingTop: insets.top + 36 }]}>
+                <View style={[s.cabecera, { paddingTop: 20 }]}>
           <View style={s.circulo}>
             <Ionicons name="checkmark" size={46} color="#FFFFFF" />
           </View>
@@ -107,7 +108,7 @@ export default function ResumenViajeChofer({ resumen, textoPago, onCerrar }) {
         </View>
       </ScrollView>
 
-      <View style={[s.pie, { paddingBottom: insets.bottom + 16 }]}>
+            <View style={s.pie}>
         <TouchableOpacity style={s.boton} onPress={onCerrar} activeOpacity={0.85}>
           <Text style={s.botonTexto}>Listo</Text>
         </TouchableOpacity>
@@ -121,7 +122,7 @@ const s = StyleSheet.create({
   cabecera: {
     backgroundColor: VERDE,
     alignItems: 'center',
-    paddingBottom: 84,
+        paddingBottom: 72,
     paddingHorizontal: 24,
     borderBottomLeftRadius: 32,
     borderBottomRightRadius: 32,
@@ -215,14 +216,13 @@ const s = StyleSheet.create({
     padding: 14,
   },
   notaTexto: { flex: 1, fontSize: 13, color: VERDE, marginLeft: 10, lineHeight: 18 },
-  pie: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
+    pie: {
     paddingHorizontal: 20,
     paddingTop: 12,
+    paddingBottom: 16,
     backgroundColor: CREMA,
+    borderTopWidth: 1,
+    borderTopColor: '#E8E2D0',
   },
   boton: {
     backgroundColor: VERDE,

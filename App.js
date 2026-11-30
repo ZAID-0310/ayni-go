@@ -3,6 +3,11 @@ import { Appearance, View, StatusBar, ActivityIndicator, BackHandler, ToastAndro
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { supabase } from './lib/supabase';
 import BienvenidaScreen from './src/screens/Bienvenida';
+import PresentacionScreen from './src/screens/Presentacion';
+import { leerPresentacionVista, guardarPresentacionVista } from './lib/presentacion';
+import TerminosScreen from './src/screens/Terminos';
+import BienvenidoAnimadoScreen from './src/screens/BienvenidoAnimado';
+import { leerTerminosAceptados, guardarTerminosAceptados } from './lib/terminos';
 import LoginScreen from './src/screens/Login';
 import RegisterScreen from './src/screens/Register';
 import HomeScreen from './src/screens/Home';
@@ -102,6 +107,13 @@ function AppContenido() {
   const [visitadas, setVisitadas] = useState({});
 
   const [restaurando, setRestaurando] = useState(true);
+  const [presentacionVista, setPresentacionVista] = useState(null);
+    const [terminosAceptados, setTerminosAceptados] = useState(null);
+  const [bienvenidoVisto, setBienvenidoVisto] = useState(false);
+  useEffect(() => {
+    setPresentacionVista(false); // TEMPORAL: fuerza la presentación
+    setTerminosAceptados(false); // TEMPORAL: fuerza los términos
+  }, []);
 
    const ultimoAtras = useRef(0);
 
@@ -251,7 +263,7 @@ useEffect(() => {
     setPantalla('bienvenida');
   };
 
-    if (restaurando) {
+    if (restaurando || presentacionVista === null || terminosAceptados === null) {
     return (
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FAF7EE' }}>
         <ActivityIndicator color="#0F5132" />
@@ -492,6 +504,36 @@ useEffect(() => {
         onVolver={() => setPantalla('bienvenida')}
       />
     );
+  }
+
+    // Presentación de primera vez (solo tras instalar o reinstalar)
+  if (presentacionVista === false && pantalla === 'bienvenida') {
+    return (
+      <PresentacionScreen
+        onTerminar={() => {
+          guardarPresentacionVista();
+          setPresentacionVista(true);
+        }}
+      />
+    );
+  }
+
+    // Términos y Política de Privacidad (obligatorios, solo la primera vez)
+  if (terminosAceptados === false && pantalla === 'bienvenida') {
+    return (
+      <TerminosScreen
+        onAceptar={() => {
+          guardarTerminosAceptados();
+          setTerminosAceptados(true);
+        }}
+        onRechazar={() => BackHandler.exitApp()}
+      />
+    );
+  }
+
+    // Bienvenida animada (sale en cada arranque en frío, solo para probar)
+  if (!bienvenidoVisto && pantalla === 'bienvenida') {
+    return <BienvenidoAnimadoScreen onContinuar={() => setBienvenidoVisto(true)} />;
   }
 
   // Pantalla inicial
