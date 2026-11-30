@@ -77,7 +77,8 @@ export default function SaldoScreen({ onVolver }) {
       setMensajeRecarga({ ok: false, texto: 'El monto debe estar entre S/ ' + MONTO_MIN + ' y S/ ' + MONTO_MAX + '.' });
       return;
     }
-    if (!/^9[0-9]{8}$/.test(celular) && !(__DEV__ && celular === '111111111')) {
+        // TEMPORAL: Yape de prueba (quitar antes de producción)
+    if (!/^9[0-9]{8}$/.test(celular) && !(celular === '111111111')) {
       setMensajeRecarga({ ok: false, texto: 'El celular de Yape debe tener 9 dígitos y empezar con 9.' });
       return;
     }
@@ -364,7 +365,7 @@ export default function SaldoScreen({ onVolver }) {
                   </Text>
                 </View>
 
-                {__DEV__ && (
+                {true && (
                   <Text style={styles.yExitoTexto}>Prueba: celular 111111111 y código 123456.</Text>
                 )}
               </ScrollView>
