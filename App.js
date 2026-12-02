@@ -19,6 +19,7 @@ import CalificacionesScreen from './src/screens/Calificaciones';
 import ObjetosPerdidosScreen from './src/screens/ObjetosPerdidos';
 import SeguridadScreen from './src/screens/Seguridad';
 import ConfiguracionScreen from './src/screens/Configuracion';
+import ContactosConfianzaScreen from './src/screens/ContactosConfianza';
 import NotificacionesScreen from './src/screens/Notificaciones';
 import SaldoScreen from './src/screens/Saldo';
 import SoporteScreen from './src/screens/Soporte';
@@ -114,9 +115,17 @@ function AppContenido() {
   const [presentacionVista, setPresentacionVista] = useState(null);
     const [terminosAceptados, setTerminosAceptados] = useState(null);
   const [bienvenidoVisto, setBienvenidoVisto] = useState(false);
-  useEffect(() => {
-    setPresentacionVista(false); // TEMPORAL: fuerza la presentación
-    setTerminosAceptados(false); // TEMPORAL: fuerza los términos
+
+
+//    useEffect(() => {
+    //setPresentacionVista(false); // TEMPORAL: fuerza la presentación
+    //setTerminosAceptados(false); // TEMPORAL: fuerza los términos
+  //}, []);
+    useEffect(() => {
+    (async () => {
+      setPresentacionVista(await leerPresentacionVista());
+      setTerminosAceptados(await leerTerminosAceptados());
+    })();
   }, []);
 
    const ultimoAtras = useRef(0);
@@ -140,6 +149,7 @@ function AppContenido() {
       objetosPerdidos: 'home',
       seguridad: 'home',
       configuracion: 'home',
+      contactosConfianza: 'configuracion',
       notificaciones: 'home',
       saldo: 'home',
       soporte: 'home',
@@ -403,7 +413,10 @@ const { sinLeer: avisosSinLeer, cargarSinLeer: recargarAvisos } = useAvisos(!!pe
   }
 
     if (pantalla === 'configuracion') {
-    return <ConfiguracionScreen onVolver={() => setPantalla('home')} />;
+      return <ConfiguracionScreen perfil={perfil} onVolver={() => setPantalla('home')} onIrAContactos={() => setPantalla('contactosConfianza')} />;
+  }
+    if (pantalla === 'contactosConfianza') {
+    return <ContactosConfianzaScreen perfil={perfil} onVolver={() => setPantalla('configuracion')} />;
   }
   if (pantalla === 'seguridad') {
     return <SeguridadScreen perfil={perfil} onVolver={() => setPantalla('home')} />;

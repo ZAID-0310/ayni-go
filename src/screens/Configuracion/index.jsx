@@ -2,7 +2,9 @@ import React from 'react';
 import {
   View,
   Text,
-  TouchableOpacity,
+TouchableOpacity,
+  TextInput,
+  Alert,
   SafeAreaView,
   ScrollView,
   Switch,
@@ -13,6 +15,8 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import usePromos from '../../hooks/usePromos';
+import useContactoConfianza from '../../hooks/useContactoConfianza';
+
 
 const VERDE = '#0F5132';
 const CREMA = '#FAF7EE';
@@ -20,8 +24,9 @@ const VERDE_SUAVE = '#DCEBDD';
 const ROJO = '#B42318';
 const STATUS_BAR = Platform.OS === 'android' ? StatusBar.currentHeight || 0 : 0;
 
-export default function ConfiguracionScreen({ onVolver }) {
+export default function ConfiguracionScreen({ onVolver, perfil, onIrAContactos }) {
   const { recibir, cargando, guardando, error, cambiar } = usePromos(true);
+  const { contactos } = useContactoConfianza(perfil?.id);
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -62,6 +67,20 @@ export default function ConfiguracionScreen({ onVolver }) {
         </View>
 
         {error ? <Text style={styles.error}>No se pudo guardar: {error}</Text> : null}
+
+        <Text style={[styles.seccion, { marginTop: 20 }]}>SEGURIDAD</Text>
+        <TouchableOpacity style={styles.fila} onPress={onIrAContactos} activeOpacity={0.7}>
+          <Ionicons name="people-outline" size={26} color={VERDE} />
+          <View style={{ flex: 1, marginLeft: 12, marginRight: 8 }}>
+            <Text style={styles.filaTitulo}>Contactos de confianza</Text>
+            <Text style={styles.filaDetalle}>
+              {contactos.length === 0
+                ? 'Aún no tienes contactos guardados'
+                : `${contactos.length} guardado${contactos.length === 1 ? '' : 's'}`}
+            </Text>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color={VERDE} />
+        </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>
   );
@@ -89,5 +108,15 @@ const styles = StyleSheet.create({
   },
   filaTitulo: { fontSize: 15, fontWeight: '700', color: '#222' },
   filaDetalle: { fontSize: 13, color: '#666', marginTop: 2 },
-  error: { fontSize: 13, color: ROJO, marginTop: 6 },
+    error: { fontSize: 13, color: ROJO, marginTop: 6 },
+  input: {
+    borderWidth: 1, borderColor: '#DDD', borderRadius: 10,
+    paddingHorizontal: 12, paddingVertical: 10, marginTop: 10, fontSize: 15,
+    backgroundColor: '#FAFAFA',
+  },
+  btnGuardar: {
+    backgroundColor: VERDE, borderRadius: 12, paddingVertical: 12,
+    alignItems: 'center', marginTop: 12,
+  },
+  btnGuardarTexto: { color: '#FFFFFF', fontWeight: '800', fontSize: 15 },
 });

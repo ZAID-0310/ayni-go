@@ -21,6 +21,8 @@ import {
   Modal,
   StyleSheet,
   Linking,
+  Share,
+  Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import MenuLateral from '../../components/MenuLateral';
@@ -35,6 +37,7 @@ import styles from './PedirViajeScreen.styles';
 import estilosUbic from './UbicacionesGuardadas.styles';
 import useBuscadorLugar from '../../hooks/useBuscadorLugar';
 import usePosicionAnimada from '../../hooks/usePosicionAnimada';
+import useContactoConfianza from '../../hooks/useContactoConfianza';
 import { nombreDeLugar } from '../../../lib/geocoding';
 
 
@@ -509,7 +512,8 @@ export default function PedirViajeScreen({
     guardarUbicacionEn,
     borrarUbicacion,
     alternarPredeterminada,
-  } = usePedirViaje();
+    } = usePedirViaje();
+  const { contactos: contactosConfianza } = useContactoConfianza(perfil?.id);
 
   const cal = useCalificaciones();
 
@@ -1033,7 +1037,57 @@ export default function PedirViajeScreen({
                 />
               </Modal>
             ) : null}
-            {error ? <Text style={styles.textoError}>{error}</Text> : null}
+                        {error ? <Text style={styles.textoError}>{error}</Text> : null}
+
+            {viaje.chofer && (viaje.estado === 'abierta_con_chofer' || enCurso) ? (
+              <TouchableOpacity
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 8,
+                  paddingVertical: 12,
+                  borderRadius: 12,
+                  borderWidth: 1.5,
+                  borderColor: '#0F5132',
+                  marginTop: 12,
+                }}
+                onPress={() => {
+                  const ch = viaje.chofer || {};
+                  const o = viaje.origen;
+                  const d = viaje.mi_destino;
+                  const lineas = [
+                    'Voy en un Ayni Go.',
+                    viaje.origen_direccion ? `Salida: ${viaje.origen_direccion}` : null,
+                    d?.direccion ? `Destino: ${d.direccion}` : null,
+                    `Chofer: ${ch.nombre || 'sin nombre'}${ch.modelo ? ', ' + ch.modelo : ''}${ch.placa ? ', placa ' + ch.placa : ''}`,
+                    o ? `Punto de partida: https://maps.google.com/?q=${o.lat},${o.lng}` : null,
+                    d?.lat != null && d?.lng != null ? `Punto de destino: https://maps.google.com/?q=${d.lat},${d.lng}` : null,
+                  ].filter(Boolean);
+                  const texto = lineas.join('\n');
+                  const compartirMenu = () => Share.share({ message: texto }).catch(() => {});
+                                    const abrirWhatsApp = (c) => {
+                    const url = `https://wa.me/51${c.celular}?text=${encodeURIComponent(texto)}`;
+                    Linking.openURL(url).catch(compartirMenu);
+                  };
+                  if (!contactosConfianza || contactosConfianza.length === 0) {
+                    compartirMenu();
+                  } else if (contactosConfianza.length === 1) {
+                    abrirWhatsApp(contactosConfianza[0]);
+                  } else {
+                    Alert.alert('Compartir con…', 'Elige a quién enviar los datos del viaje', [
+                      ...contactosConfianza.map((c) => ({ text: c.nombre, onPress: () => abrirWhatsApp(c) })),
+                      { text: 'Otro (menú de compartir)', onPress: compartirMenu },
+                      { text: 'Cancelar', style: 'cancel' },
+                    ]);
+                  }
+                }}
+                activeOpacity={0.8}
+              >
+                <Ionicons name="share-social-outline" size={20} color="#0F5132" />
+                <Text style={{ color: '#0F5132', fontWeight: '700' }}>Compartir mi viaje</Text>
+              </TouchableOpacity>
+            ) : null}
 
                         {enCurso ? (
               <TouchableOpacity
