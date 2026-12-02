@@ -67,7 +67,7 @@ Deno.serve(async (req) => {
     const { data, error } = await q;
     if (error) {
       console.log('PUSH error leyendo tokens', error.message);
-      return responder({ ok: false, detalle: 'No se pudieron leer los destinatarios' }, 500);
+            return responder({ ok: false, detalle: 'No se pudieron leer los destinatarios: ' + error.message }, 500);
     }
     for (const fila of data ?? []) tokens.add(fila.token);
     if (!data || data.length < PAGINA) break;
